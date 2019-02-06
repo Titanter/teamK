@@ -1,0 +1,6 @@
+H:\Sem 4\C#\teamk\ConnectFour\ConnectFour\bin\Debug\ConnectFour.pdb
+H:\Sem 4\C#\teamk\ConnectFour\ConnectFour\obj\Debug\ConnectFour.csprojAssemblyReference.cache
+H:\Sem 4\C#\teamk\ConnectFour\ConnectFour\obj\Debug\ConnectFour.csproj.CoreCompileInputs.cache
+H:\Sem 4\C#\teamk\ConnectFour\ConnectFour\obj\Debug\ConnectFour.pdb
+H:\Sem 4\C#\teamk\ConnectFour\ConnectFour\bin\Debug\ConnectFour.exe
+H:\Sem 4\C#\teamk\ConnectFour\ConnectFour\obj\Debug\ConnectFour.exe
