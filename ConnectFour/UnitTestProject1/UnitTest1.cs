@@ -1,0 +1,146 @@
+﻿using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using ConnectFour;
+namespace UnitTestProject1
+{
+    [TestClass]
+    public class UnitTest1
+    {
+        [TestMethod]
+        public void testConstructorEmpty()            
+        {
+            Board b = new Board();
+            for(int i = 0; i < Board.height; i ++)
+            {
+                for (int j = 0; j < Board.length; j++)
+                {
+                    if (b[i, j] != Piece.BLANK) Assert.Fail("Blank constructor did not build empty piece array");
+                }
+            }
+        }
+
+        [TestMethod]
+        public void testConstructorWithArguments()
+        {
+            Piece[,] p =
+            {
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.RED,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLACK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.RED,Piece.RED,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, }
+            };
+        }
+
+        [TestMethod]
+        public void testWin1()
+        {
+            Piece[,] p =
+            {
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, }
+            };
+
+            Board b = new Board(p);
+            Assert.AreEqual(b.CheckIfWinner(), Result.NOWINNER, "Empty board");
+        }
+
+        [TestMethod]
+        public void testWin2()
+        {
+            Piece[,] p =
+            {
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLACK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.RED,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.RED,Piece.RED,Piece.RED,Piece.BLANK,Piece.RED,Piece.BLANK,Piece.BLACK, }
+            };
+
+            Board b = new Board(p);
+            Assert.AreEqual(b.CheckIfWinner(), Result.NOWINNER, "Random pieces");
+        }
+
+        [TestMethod]
+        public void testWin3()
+        {
+            Piece[,] p =
+            {
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLACK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLACK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLACK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLACK,Piece.BLANK,Piece.RED,Piece.RED,Piece.BLANK,Piece.BLANK,Piece.BLANK, }
+            };
+
+            Board b = new Board(p);
+            Console.WriteLine(b);
+            Assert.AreEqual(b.CheckIfWinner(), Result.BLACK, "Black vertical win");
+        }
+
+        [TestMethod]
+        public void testWin4()
+        {
+            Piece[,] p =
+            {
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.RED,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.RED,Piece.RED,Piece.RED,Piece.RED, }
+            };
+
+            Board b = new Board(p);
+            Assert.AreEqual(b.CheckIfWinner(), Result.RED, "Red horizontal win");
+        }
+
+        [TestMethod]
+        public void testWin5()
+        {
+            Piece[,] p =
+            {
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.RED,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.RED,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.RED,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.RED,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, }
+            };
+
+            Board b = new Board(p);
+            Assert.AreEqual(b.CheckIfWinner(), Result.RED, "Red diagonal upwards win");
+        }
+
+        [TestMethod]
+        public void testWin6()
+        {
+            Piece[,] p =
+            {
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLACK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLACK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLACK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLACK,Piece.BLANK,Piece.BLANK,Piece.BLANK, }
+            };
+
+            Board b = new Board(p);
+            Assert.AreEqual(b.CheckIfWinner(), Result.BLACK, "Black diagonal downwards");
+        }
+
+        [TestMethod]
+        public void test()
+        {
+        }
+
+        
+    }
+}

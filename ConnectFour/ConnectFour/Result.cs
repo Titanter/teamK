@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ConnectFour
 {
-    enum Result
+    public enum Result
     {
         RED, BLACK, TIE, NOWINNER
     }
