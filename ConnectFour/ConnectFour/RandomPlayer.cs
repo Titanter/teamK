@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ConnectFour
 {
-    public class Class1
+    class RandomPlayer
     {
     }
 }
