@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ConnectFour
 {
-    enum Piece
+    public enum Piece
     {
         RED, BLACK, BLANK
     }
