@@ -8,12 +8,30 @@ namespace ConnectFour
 {
     class Board
     {
+        //for testing
         static void Main(string[] args)
         {
-            Board b = new Board();
+            Piece[,] testBoard =
+            {
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, }
+            };
+            Board b = new Board(testBoard);
             Console.WriteLine(b);
 
-            b.CheckIfWinner();
+            Console.WriteLine(b.CheckIfWinner());
+
+            Console.WriteLine(b.PlayIfLegal(Piece.BLACK, 0));
+            Console.WriteLine(b.PlayIfLegal(Piece.BLACK, 0));
+            Console.WriteLine(b.PlayIfLegal(Piece.BLACK, 0));
+            Console.WriteLine(b.PlayIfLegal(Piece.BLACK, 0));
+            Console.WriteLine(b.PlayIfLegal(Piece.BLACK, 0));
+            Console.WriteLine(b.PlayIfLegal(Piece.BLACK, 0));
+            Console.WriteLine(b.PlayIfLegal(Piece.BLACK, 0));
         }
         private Piece[,] board;
 
@@ -31,10 +49,6 @@ namespace ConnectFour
                     board[i, j] = Piece.BLANK;
                 }
             }
-            board[0, 0] = Piece.BLACK;
-            board[1, 1] = Piece.BLACK;
-            board[2, 2] = Piece.BLACK;
-            board[3, 3] = Piece.BLACK;
         }
 
         public Board(Piece[,] p)
@@ -51,8 +65,11 @@ namespace ConnectFour
         {
             if (this.checkWin(Piece.BLACK)) return Result.BLACK;
             if (this.checkWin(Piece.RED)) return Result.RED;
-            //TODO: TIE
-            return Result.NOWINNER;
+            foreach(Piece p in this.board)
+            {
+                if (p == Piece.BLANK) return Result.NOWINNER;
+            }
+            return Result.TIE;
         }
 
         private bool checkWin(Piece p)
@@ -74,7 +91,6 @@ namespace ConnectFour
                 {
                     for (int col = 0; col < board.GetLength(1) - hor ; col++)
                     {
-                        Console.WriteLine(row + " " + col);
                         bool win = true;
                         for (int b = 0; b < winAmount; b++)
                         {
@@ -93,6 +109,14 @@ namespace ConnectFour
         public bool PlayIfLegal(Piece player, int column)
         {
             if (board[height - 1, column] != Piece.BLANK) return false;
+            for(int i = 0; i < board.GetLength(0); i++)
+            {
+                if(board[i, column] == Piece.BLANK)
+                {
+                    board[i, column] = player;
+                    return true;
+                }
+            }            
             return false;
         }
 
