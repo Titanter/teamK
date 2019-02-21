@@ -47,8 +47,8 @@
     <Compile Include="Board.cs" />
     <Compile Include="FixedPlayer.cs" />
     <Compile Include="HumanPlayer.cs" />
-    <Compile Include="Player.cs" />
     <Compile Include="Piece.cs" />
+    <Compile Include="Player.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RandomPlayer.cs" />
     <Compile Include="Result.cs" />

@@ -14,7 +14,7 @@ namespace Players
             Board TempBoard = board.Copy();
             Console.WriteLine(TempBoard);
 
-            int column = 0 ;
+            int column = 0;
 
             while (column == 0)
             {

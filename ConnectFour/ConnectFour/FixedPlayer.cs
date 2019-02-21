@@ -8,6 +8,5 @@ namespace Players
 {
     class FixedPlayer
     {
-
     }
 }
