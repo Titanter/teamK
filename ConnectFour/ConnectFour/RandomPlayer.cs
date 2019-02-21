@@ -8,5 +8,6 @@ namespace Players
 {
     class RandomPlayer
     {
+
     }
 }
