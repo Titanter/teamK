@@ -12,27 +12,20 @@ namespace ConnectFour
         static void Main(string[] args)
         {
             Piece[,] p =
-               {
+            {
                 {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
                 {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
-                {Piece.BLACK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
-                {Piece.BLACK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
-                {Piece.BLACK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
-                {Piece.BLACK,Piece.BLANK,Piece.RED,Piece.RED,Piece.BLANK,Piece.BLANK,Piece.BLANK, }
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.RED,Piece.BLACK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.RED,Piece.RED,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, }
             };
-
             Board b = new Board(p);
+
             Console.WriteLine(b);
-
-            Console.WriteLine(b.CheckIfWinner());
-
-            Console.WriteLine(b.PlayIfLegal(Piece.BLACK, 1));
-            Console.WriteLine(b.PlayIfLegal(Piece.BLACK, 1));
-            Console.WriteLine(b.PlayIfLegal(Piece.BLACK, 1));
-            Console.WriteLine(b.PlayIfLegal(Piece.BLACK, 1));
-            Console.WriteLine(b.PlayIfLegal(Piece.BLACK, 1));
-            Console.WriteLine(b.PlayIfLegal(Piece.BLACK, 1));
-            Console.WriteLine(b.PlayIfLegal(Piece.BLACK, 1));
+            bool r = b.PlayIfLegal(Piece.RED, 0);
+            Console.WriteLine(b);
+            Console.WriteLine(b[0,0]);
         }
         private Piece[,] board;
 
@@ -43,11 +36,11 @@ namespace ConnectFour
         public Board()
         {
             board = new Piece[height, length];
-            for (int i = 0; i < board.GetLength(0); i++)
+            for (int i = 0; i < board.GetLength(0) ; i++)
             {
                 for (int j = 0; j < board.GetLength(1); j++)
                 {
-                    board[i, j] = Piece.BLANK;
+                    this[i, j] = Piece.BLANK;
                 }
             }
         }
@@ -58,8 +51,8 @@ namespace ConnectFour
         }
         public Piece this[int row, int col]
         {
-            get { return this.board[row, col]; }
-            set { this.board[row, col] = value; }
+            get { return board[height - row, col]; }
+            set { board[height - row, col] = value; }
         }
 
         public Result CheckIfWinner()
@@ -96,8 +89,8 @@ namespace ConnectFour
                         bool win = true;
                         for (int b = 0; b < winAmount; b++)
                         {
-                            //Console.WriteLine("     " + (row + (vertical ? b : 0)) + (col + (horizontal ? b : 0)) + board[row + (vertical ? b : 0), col + (horizontal ? b : 0)]);
-                            if (board[row + (vertical ? b : 0), col + (horizontal ? b : 0)] != p)
+                            //Console.WriteLine("     " + (row + (vertical ? b : 0)) + (col + (horizontal ? b : 0)) + this[row + (vertical ? b : 0), col + (horizontal ? b : 0)]);
+                            if (this[row + (vertical ? b : 0), col + (horizontal ? b : 0)] != p)
                             {
                                 win = false;
                             }
@@ -117,7 +110,7 @@ namespace ConnectFour
                             for (int b = 0; b < winAmount; b++)
                             {
                                 //Console.WriteLine("     " + (row - (vertical ? b : 0)) + (col + (horizontal ? b : 0)));
-                                if (board[row - (vertical ? b : 0), col + (horizontal ? b : 0)] != p)
+                                if (this[row - (vertical ? b : 0), col + (horizontal ? b : 0)] != p)
                                 {
                                     win = false;
                                 }
@@ -132,12 +125,12 @@ namespace ConnectFour
 
         public bool PlayIfLegal(Piece player, int column)
         {
-            if (board[height - 1, column] != Piece.BLANK) return false;
+            if (this[height - 1, column] != Piece.BLANK) return false;
             for(int i = 0; i < board.GetLength(0); i++)
             {
-                if(board[i, column] == Piece.BLANK)
+                if(this[i, column] == Piece.BLANK)
                 {
-                    board[i, column] = player;
+                    this[i, column] = player;
                     return true;
                 }
             }            
@@ -151,7 +144,7 @@ namespace ConnectFour
             {
                 for (int j = 0; j < boardCopy.GetLength(1); j++)
                 {
-                    boardCopy[i, j] = board[i,j];
+                    boardCopy[i, j] = this[i,j];
                 }
             }
             return new Board(boardCopy);
@@ -160,12 +153,12 @@ namespace ConnectFour
         public override string ToString()
         {
             String boardString = "";
-            for (int i = board.GetLength(0)-1; i >= 0; i--)
+            for (int i = board.GetLength(0)-1; i > 0 ; i--)
             {
                 for (int j = 0; j < board.GetLength(1); j++)
                 {
                     String s = "";
-                    switch (this.board[i, j])
+                    switch (this[i, j])
                     {
                         case Piece.BLACK:
                             {
