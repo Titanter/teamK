@@ -4,9 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ConnectFour
+namespace Players
 {
-    public class Class1
+    class RandomPlayer
     {
+
     }
 }
