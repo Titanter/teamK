@@ -4,3 +4,9 @@ H:\Sem 4\C#\teamk\ConnectFour\ConnectFour\obj\Debug\ConnectFour.csproj.CoreCompi
 H:\Sem 4\C#\teamk\ConnectFour\ConnectFour\obj\Debug\ConnectFour.pdb
 H:\Sem 4\C#\teamk\ConnectFour\ConnectFour\bin\Debug\ConnectFour.exe
 H:\Sem 4\C#\teamk\ConnectFour\ConnectFour\obj\Debug\ConnectFour.exe
+H:\411 (C# II)\PROJECT\teamk\ConnectFour\ConnectFour\bin\Debug\ConnectFour.exe
+H:\411 (C# II)\PROJECT\teamk\ConnectFour\ConnectFour\bin\Debug\ConnectFour.pdb
+H:\411 (C# II)\PROJECT\teamk\ConnectFour\ConnectFour\obj\Debug\ConnectFour.csprojAssemblyReference.cache
+H:\411 (C# II)\PROJECT\teamk\ConnectFour\ConnectFour\obj\Debug\ConnectFour.csproj.CoreCompileInputs.cache
+H:\411 (C# II)\PROJECT\teamk\ConnectFour\ConnectFour\obj\Debug\ConnectFour.exe
+H:\411 (C# II)\PROJECT\teamk\ConnectFour\ConnectFour\obj\Debug\ConnectFour.pdb
