@@ -45,14 +45,23 @@ namespace ConnectFour
             }
         }
 
+        //TODO: Throw error if wrong dimensions
         public Board(Piece[,] p)
         {
-            this.board = p;
+            if (p.GetLength(0) != height || p.GetLength(1) != length) throw new ArgumentOutOfRangeException("Array was not the correct size");
+            board = new Piece[height, length];
+            for (int i = 0; i < board.GetLength(0); i++)
+            {
+                for (int j = 0; j < board.GetLength(1); j++)
+                {
+                    board[i, j] = p[height-1-i,j];
+                }
+            }
         }
         public Piece this[int row, int col]
         {
-            get { return board[height - row, col]; }
-            set { board[height - row, col] = value; }
+            get { return board[row, col]; }
+            set { board[row, col] = value; }
         }
 
         public Result CheckIfWinner()
@@ -153,7 +162,7 @@ namespace ConnectFour
         public override string ToString()
         {
             String boardString = "";
-            for (int i = board.GetLength(0)-1; i > 0 ; i--)
+            for (int i = board.GetLength(0)-1; i >= 0 ; i--)
             {
                 for (int j = 0; j < board.GetLength(1); j++)
                 {
