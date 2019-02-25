@@ -26,6 +26,16 @@ namespace ConnectFour
             bool r = b.PlayIfLegal(Piece.RED, 0);
             Console.WriteLine(b);
             Console.WriteLine(b[0,0]);
+
+            Piece[,] p2 =
+            {
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.RED,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
+                {Piece.BLANK,Piece.BLACK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, }
+            };
+            Board b2 = new Board(p2);
         }
         private Piece[,] board;
 
@@ -44,19 +54,21 @@ namespace ConnectFour
                 }
             }
         }
-
-        //TODO: Throw error if wrong dimensions
+        
         public Board(Piece[,] p)
         {
-            if (p.GetLength(0) != height || p.GetLength(1) != length) throw new ArgumentOutOfRangeException("Array was not the correct size");
+          
+            if (p.GetLength(0) != height || p.GetLength(1) != length) throw new ArgumentOutOfRangeException();
+           
             board = new Piece[height, length];
             for (int i = 0; i < board.GetLength(0); i++)
             {
                 for (int j = 0; j < board.GetLength(1); j++)
                 {
-                    board[i, j] = p[height-1-i,j];
+                    board[i, j] = p[board.GetLength(0) - 1-i,j];
                 }
             }
+
         }
         public Piece this[int row, int col]
         {

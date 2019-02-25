@@ -18,9 +18,10 @@ namespace UnitTestProject1
                 }
             }
         }
-        //not done
+
+
         [TestMethod]
-        public void testConstructorWithArguments()
+        public void testConstructorWithArguments1()
         {
             Piece[,] p =
             {
@@ -32,7 +33,6 @@ namespace UnitTestProject1
                 {Piece.RED,Piece.RED,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, }
             };
         }
-
         [TestMethod]
         public void testWin1()
         {
