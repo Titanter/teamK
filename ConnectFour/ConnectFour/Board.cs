@@ -8,41 +8,13 @@ namespace ConnectFour
 {
     public class Board
     {
-        //for testing
-        static void Main(string[] args)
-        {
-            Piece[,] p =
-            {
-                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
-                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
-                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
-                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
-                {Piece.RED,Piece.BLACK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
-                {Piece.RED,Piece.RED,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, }
-            };
-            Board b = new Board(p);
-
-            Console.WriteLine(b);
-            bool r = b.PlayIfLegal(Piece.RED, 0);
-            Console.WriteLine(b);
-            Console.WriteLine(b[0,0]);
-
-            Piece[,] p2 =
-            {
-                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
-                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
-                {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
-                {Piece.BLANK,Piece.RED,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
-                {Piece.BLANK,Piece.BLACK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, }
-            };
-            Board b2 = new Board(p2);
-        }
         private Piece[,] board;
 
         public const int height = 6;
         public const int length = 7;
         public const int winAmount = 4;
 
+        //Initialized as empty
         public Board()
         {
             board = new Piece[height, length];
@@ -54,32 +26,61 @@ namespace ConnectFour
                 }
             }
         }
-        
+        //Initializes using preset board
         public Board(Piece[,] p)
         {
-          
+
             if (p.GetLength(0) != height || p.GetLength(1) != length) throw new ArgumentOutOfRangeException();
-           
+            bool firstTime = this.board == null;
+
             board = new Piece[height, length];
             for (int i = 0; i < board.GetLength(0); i++)
             {
                 for (int j = 0; j < board.GetLength(1); j++)
                 {
-                    board[i, j] = p[board.GetLength(0) - 1-i,j];
+                        board[i, j] = p[i, j];
+
                 }
             }
 
         }
+
+        //Initializes using preset board, but allows the option to flip it upside down so hardcodes boards are easier to make
+        public Board(Piece[,] p, bool flip)
+        {
+
+            if (p.GetLength(0) != height || p.GetLength(1) != length) throw new ArgumentOutOfRangeException();
+            board = new Piece[height, length];
+            for (int i = 0; i < board.GetLength(0); i++)
+            {
+                for (int j = 0; j < board.GetLength(1); j++)
+                {
+                    //So that you don't need to initialize array upside down when testing
+                    if (flip)
+                    {
+                        board[i, j] = p[board.GetLength(0) - 1 - i, j];
+                    }
+                    else
+                    {
+                        board[i, j] = p[i, j];
+                    }
+
+                }
+            }
+
+        }
+
         public Piece this[int row, int col]
         {
             get { return board[row, col]; }
             set { board[row, col] = value; }
         }
 
+        //Checks
         public Result CheckIfWinner()
         {
-            if (this.checkWin(Piece.BLACK)) return Result.BLACK;
             if (this.checkWin(Piece.RED)) return Result.RED;
+            if (this.checkWin(Piece.BLACK)) return Result.BLACK;
             foreach(Piece p in this.board)
             {
                 if (p == Piece.BLANK) return Result.NOWINNER;
@@ -87,6 +88,7 @@ namespace ConnectFour
             return Result.TIE;
         }
 
+        //Checks if there is a winner on the board
         private bool checkWin(Piece p)
         {
             //vertical
@@ -97,8 +99,10 @@ namespace ConnectFour
             if (check(true, true)) return true;
             return false;
 
+            //Checks for specific direction, with whether or not a direction is true deciding whether it's taken into account
             bool check(bool vertical, bool horizontal)
             {
+                if (!vertical && !horizontal) return false;
                 int vert = vertical ? winAmount-1 : 0;
                 int hor = horizontal ? winAmount-1 : 0;
 
@@ -120,6 +124,7 @@ namespace ConnectFour
                     }
                 }
 
+                //To check both diagonal directions
                 if( vertical & horizontal)
                 {
                     for (int row = board.GetLength(0) -1; row >= winAmount-1; row--)
@@ -144,6 +149,7 @@ namespace ConnectFour
             }
         }
 
+        //Plays a piece if it is legal and returns whether or not the operation was succesful
         public bool PlayIfLegal(Piece player, int column)
         {
             if (this[height - 1, column] != Piece.BLANK) return false;
@@ -158,6 +164,7 @@ namespace ConnectFour
             return false;
         }
 
+        //Copy of Board class
         public Board Copy()
         {
             Piece[,] boardCopy = new Piece[height, length];

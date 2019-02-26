@@ -4,7 +4,7 @@ using ConnectFour;
 namespace UnitTestProject1
 {
     [TestClass]
-    public class UnitTest1
+    public class BoardTest
     {
         [TestMethod]
         public void testConstructorEmpty()            
@@ -46,7 +46,7 @@ namespace UnitTestProject1
                 {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, }
             };
 
-            Board b = new Board(p);
+            Board b = new Board(p, true);
             Assert.AreEqual(b.CheckIfWinner(), Result.NOWINNER, "Empty board");
         }
 
@@ -63,7 +63,7 @@ namespace UnitTestProject1
                 {Piece.RED,Piece.RED,Piece.RED,Piece.BLANK,Piece.RED,Piece.BLANK,Piece.BLACK, }
             };
 
-            Board b = new Board(p);
+            Board b = new Board(p, true);
             Assert.AreEqual(b.CheckIfWinner(), Result.NOWINNER, "Random pieces");
         }
 
@@ -80,7 +80,7 @@ namespace UnitTestProject1
                 {Piece.BLACK,Piece.BLANK,Piece.RED,Piece.RED,Piece.BLANK,Piece.BLANK,Piece.BLANK, }
             };
 
-            Board b = new Board(p);
+            Board b = new Board(p, true);
             Console.WriteLine(b);
             Assert.AreEqual(b.CheckIfWinner(), Result.BLACK, "Black vertical win");
         }
@@ -98,7 +98,7 @@ namespace UnitTestProject1
                 {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.RED,Piece.RED,Piece.RED,Piece.RED, }
             };
 
-            Board b = new Board(p);
+            Board b = new Board(p, true);
             Assert.AreEqual(b.CheckIfWinner(), Result.RED, "Red horizontal win");
         }
 
@@ -115,7 +115,7 @@ namespace UnitTestProject1
                 {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, }
             };
 
-            Board b = new Board(p);
+            Board b = new Board(p, true);
             Assert.AreEqual(b.CheckIfWinner(), Result.RED, "Red diagonal upwards win");
         }
 
@@ -132,7 +132,7 @@ namespace UnitTestProject1
                 {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLACK,Piece.BLANK,Piece.BLANK,Piece.BLANK, }
             };
 
-            Board b = new Board(p);
+            Board b = new Board(p, true);
             Assert.AreEqual(b.CheckIfWinner(), Result.BLACK, "Black diagonal downwards");
         }
 
@@ -148,7 +148,7 @@ namespace UnitTestProject1
                 {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
                 {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, }
             };
-            Board b = new Board(p);
+            Board b = new Board(p, true);
 
             bool r = b.PlayIfLegal(Piece.BLACK, 1);
 
@@ -167,7 +167,7 @@ namespace UnitTestProject1
                 {Piece.RED,Piece.BLACK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, },
                 {Piece.RED,Piece.RED,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK, }
             };
-            Board b = new Board(p);
+            Board b = new Board(p, true);
 
             bool r = b.PlayIfLegal(Piece.RED, 0);
             
@@ -186,7 +186,7 @@ namespace UnitTestProject1
                 {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.RED, },
                 {Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.BLANK,Piece.RED, }
             };
-            Board b = new Board(p);
+            Board b = new Board(p, true);
 
             bool r = b.PlayIfLegal(Piece.BLACK, 6);
 
