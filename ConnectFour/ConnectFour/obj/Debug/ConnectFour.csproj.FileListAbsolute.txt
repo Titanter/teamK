@@ -10,3 +10,12 @@ H:\411 (C# II)\PROJECT\teamk\ConnectFour\ConnectFour\obj\Debug\ConnectFour.cspro
 H:\411 (C# II)\PROJECT\teamk\ConnectFour\ConnectFour\obj\Debug\ConnectFour.csproj.CoreCompileInputs.cache
 H:\411 (C# II)\PROJECT\teamk\ConnectFour\ConnectFour\obj\Debug\ConnectFour.exe
 H:\411 (C# II)\PROJECT\teamk\ConnectFour\ConnectFour\obj\Debug\ConnectFour.pdb
+<<<<<<< HEAD
+C:\Users\Yasseen\Downloads\teamk-staging\ConnectFour\ConnectFour\bin\Debug\ConnectFour.exe
+C:\Users\Yasseen\Downloads\teamk-staging\ConnectFour\ConnectFour\bin\Debug\ConnectFour.pdb
+C:\Users\Yasseen\Downloads\teamk-staging\ConnectFour\ConnectFour\obj\Debug\ConnectFour.csprojAssemblyReference.cache
+C:\Users\Yasseen\Downloads\teamk-staging\ConnectFour\ConnectFour\obj\Debug\ConnectFour.csproj.CoreCompileInputs.cache
+C:\Users\Yasseen\Downloads\teamk-staging\ConnectFour\ConnectFour\obj\Debug\ConnectFour.exe
+C:\Users\Yasseen\Downloads\teamk-staging\ConnectFour\ConnectFour\obj\Debug\ConnectFour.pdb
+=======
+>>>>>>> 4eb5442f438b0367f04de6011ef5cedf18ba6f4e
