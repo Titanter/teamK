@@ -26,11 +26,8 @@ namespace ConnectFour
         {
             this.player1 = play1;
             this.player2 = play2;
-<<<<<<< HEAD
             this.board = new Board();
-=======
-            this.board = new Board(this.blank);
->>>>>>> 4eb5442f438b0367f04de6011ef5cedf18ba6f4e
+
         }
 
         public Result Play()
@@ -41,20 +38,16 @@ namespace ConnectFour
             {
                 int move1 = this.player1.ChooseMove(this.board);
                 this.board.PlayIfLegal(Piece.RED, move1);
-<<<<<<< HEAD
+
                 result = this.board.CheckIfWinner();
                 if (result != Result.NOWINNER) break;
-=======
->>>>>>> 4eb5442f438b0367f04de6011ef5cedf18ba6f4e
                 int move2 = this.player2.ChooseMove(this.board);
                 this.board.PlayIfLegal(Piece.BLACK, move2);
                 result = this.board.CheckIfWinner();
             }
-<<<<<<< HEAD
-            Console.WriteLine(this.board);
-=======
 
->>>>>>> 4eb5442f438b0367f04de6011ef5cedf18ba6f4e
+            Console.WriteLine(this.board);
+
             return result;
         }
     }
