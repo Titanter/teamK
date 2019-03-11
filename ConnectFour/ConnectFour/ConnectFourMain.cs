@@ -92,12 +92,9 @@ namespace ConnectFour
             else if (result == Result.TIE)
             {
                 Console.WriteLine("Tie");
-<<<<<<< HEAD
             } else
             {
                 Console.WriteLine("No winner");
-=======
->>>>>>> 4eb5442f438b0367f04de6011ef5cedf18ba6f4e
             }
 
         }
